@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Projects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .project {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-green {
+            background-color: #4CAF50;
+        }
+        .btn-green:hover {
+            background-color: #45a049;
+        }
+        .btn-blue {
+            background-color: #2196F3;
+        }
+        .btn-blue:hover {
+            background-color: #1976D2;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            display: none;
+        }
+        .result-blue {
+            background-color: #e7f3fe;
+        }
+        .palindrome {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .not-palindrome {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .btn-purple {
+            background-color: #9C27B0;
+        }
+        .btn-purple:hover {
+            background-color: #7B1FA2;
+        }
+        .btn-orange {
+            background-color: #FF9800;
+        }
+        .btn-orange:hover {
+            background-color: #F57C00;
+        }
+        .btn-teal {
+            background-color: #009688;
+        }
+        .btn-teal:hover {
+            background-color: #00796B;
+        }
+        .result-purple {
+            background-color: #f3e5f5;
+        }
+        .result-orange {
+            background-color: #fff3e0;
+        }
+        .valid-email {
+            background-color: #d4edda;
+            color: #155724;
+            text-align: left;
+        }
+        .invalid-email {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .btn-pink {
+            background-color: #E91E63;
+        }
+        .btn-pink:hover {
+            background-color: #C2185B;
+        }
+        .result-pink {
+            background-color: #fce4ec;
+            text-align: left;
+        }
+        .longest {
+            background-color: #4CAF50;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .shortest {
+            background-color: #2196F3;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Project 1: Username Generator -->
+    <div class="project">
+        <h1>1. Username Generator</h1>
+
+        <div class="input-group">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" placeholder="Enter your first name">
+        </div>
+
+        <div class="input-group">
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" placeholder="Enter your last name">
+        </div>
+
+        <button class="btn-green" onclick="generateUsername()">Generate Username</button>
+
+        <div id="result1" class="result result-blue"></div>
+    </div>
+
+    <!-- Project 2: Palindrome Checker -->
+    <div class="project">
+        <h1>2. Palindrome Checker</h1>
+
+        <div class="input-group">
+            <label for="textInput">Enter a word or phrase:</label>
+            <input type="text" id="textInput" placeholder="e.g., madam, racecar">
+        </div>
+
+        <button class="btn-blue" onclick="checkPalindrome()">Check Palindrome</button>
+
+        <div id="result2" class="result"></div>
+    </div>
+
+    <!-- Project 3: Text Reverser -->
+    <div class="project">
+        <h1>3. Text Reverser</h1>
+
+        <div class="input-group">
+            <label for="reverseInput">Enter text to reverse:</label>
+            <input type="text" id="reverseInput" placeholder="e.g., Hello World">
+        </div>
+
+        <button class="btn-purple" onclick="reverseText()">Reverse Text</button>
+
+        <div id="result3" class="result result-purple"></div>
+    </div>
+
+    <!-- Project 4: Word Counter -->
+    <div class="project">
+        <h1>4. Word Counter</h1>
+
+        <div class="input-group">
+            <label for="sentenceInput">Enter a sentence:</label>
+            <input type="text" id="sentenceInput" placeholder="e.g., This is a sample sentence">
+        </div>
+
+        <button class="btn-orange" onclick="countWords()">Count Words</button>
+
+        <div id="result4" class="result result-orange"></div>
+    </div>
+
+    <!-- Project 5: Email Formatter & Validator -->
+    <div class="project">
+        <h1>5. Email Formatter & Validator</h1>
+
+        <div class="input-group">
+            <label for="emailInput">Enter an email:</label>
+            <input type="text" id="emailInput" placeholder="e.g., user@example.com">
+        </div>
+
+        <button class="btn-teal" onclick="validateEmail()">Validate Email</button>
+
+        <div id="result5" class="result"></div>
+    </div>
+
+    <!-- Project 6: Sentence Transformer -->
+    <div class="project">
+        <h1>6. Sentence Transformer</h1>
+
+        <div class="input-group">
+            <label for="transformInput">Enter a sentence:</label>
+            <input type="text" id="transformInput" placeholder="e.g., hello world example">
+        </div>
+
+        <button class="btn-pink" onclick="transformSentence()">Transform Sentence</button>
+
+        <div id="result6" class="result result-pink"></div>
+    </div>
+
+    <script>
+        // Project 1: Username Generator
+        function generateUsername() {
+            let firstName = document.getElementById("firstName").value.trim();
+            let lastName = document.getElementById("lastName").value.trim();
+
+            if (firstName === "" || lastName === "") {
+                alert("Please enter both first name and last name!");
+                return;
+            }
+
+            let firstPart = firstName.substring(0, 3).toLowerCase();
+            let lastPart = lastName.substring(0, 3).toLowerCase();
+            let randomNum = Math.floor(Math.random() * 900) + 100;
+            let username = firstPart + lastPart + randomNum;
+
+            let resultDiv = document.getElementById("result1");
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "Your Username: <strong>" + username + "</strong>";
+        }
+
+        // Project 2: Palindrome Checker
+        function checkPalindrome() {
+            let text = document.getElementById("textInput").value;
+
+            if (text.trim() === "") {
+                alert("Please enter a word or phrase!");
+                return;
+            }
+
+            // Remove spaces and special characters
+            let cleanedText = text.replace(/[^a-zA-Z0-9]/g, "");
+
+            // Convert to lowercase
+            cleanedText = cleanedText.toLowerCase();
+
+            // Reverse the string
+            let reversedText = cleanedText.split("").reverse().join("");
+
+            let resultDiv = document.getElementById("result2");
+            resultDiv.style.display = "block";
+
+            if (cleanedText === reversedText) {
+                resultDiv.className = "result palindrome";
+                resultDiv.innerHTML = "<strong>\"" + text + "\"</strong> is a Palindrome!";
+            } else {
+                resultDiv.className = "result not-palindrome";
+                resultDiv.innerHTML = "<strong>\"" + text + "\"</strong> is NOT a Palindrome.";
+            }
+        }
+
+        // Project 3: Text Reverser
+        function reverseText() {
+            let text = document.getElementById("reverseInput").value;
+
+            if (text.trim() === "") {
+                alert("Please enter some text!");
+                return;
+            }
+
+            // Reverse the string
+            let reversedText = text.split("").reverse().join("");
+
+            let resultDiv = document.getElementById("result3");
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "Reversed: <strong>" + reversedText + "</strong>";
+        }
+
+        // Project 4: Word Counter
+        function countWords() {
+            let sentence = document.getElementById("sentenceInput").value.trim();
+
+            if (sentence === "") {
+                alert("Please enter a sentence!");
+                return;
+            }
+
+            // Split by spaces and filter out empty strings
+            let words = sentence.split(/\s+/).filter(word => word !== "");
+            let wordCount = words.length;
+
+            let resultDiv = document.getElementById("result4");
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "Word Count: <strong>" + wordCount + "</strong>";
+        }
+
+        // Project 5: Email Formatter & Validator
+        function validateEmail() {
+            let email = document.getElementById("emailInput").value.trim();
+
+            if (email === "") {
+                alert("Please enter an email!");
+                return;
+            }
+
+            // Regex pattern for email validation
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            let resultDiv = document.getElementById("result5");
+            resultDiv.style.display = "block";
+
+            if (emailPattern.test(email)) {
+                // Extract username and domain
+                let atIndex = email.indexOf("@");
+                let username = email.substring(0, atIndex);
+                let domain = email.substring(atIndex + 1);
+
+                resultDiv.className = "result valid-email";
+                resultDiv.innerHTML = "<strong>Valid Email!</strong><br><br>" +
+                    "Username: <strong>" + username + "</strong><br>" +
+                    "Domain: <strong>" + domain + "</strong>";
+            } else {
+                resultDiv.className = "result invalid-email";
+                resultDiv.innerHTML = "<strong>Invalid Email Format!</strong>";
+            }
+        }
+
+        // Project 6: Sentence Transformer
+        function transformSentence() {
+            let sentence = document.getElementById("transformInput").value.trim();
+
+            if (sentence === "") {
+                alert("Please enter a sentence!");
+                return;
+            }
+
+            // Get words array
+            let words = sentence.split(/\s+/).filter(word => word !== "");
+
+            // Capitalize each word
+            let capitalized = words.map(word =>
+                word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+            ).join(" ");
+
+            // Count words and characters
+            let wordCount = words.length;
+            let charCount = sentence.length;
+
+            // Convert to kebab-case
+            let kebabCase = words.map(word => word.toLowerCase()).join("-");
+
+            // Convert to snake_case
+            let snakeCase = words.map(word => word.toLowerCase()).join("_");
+
+            // Find longest and shortest words
+            let longest = words.reduce((a, b) => a.length >= b.length ? a : b);
+            let shortest = words.reduce((a, b) => a.length <= b.length ? a : b);
+
+            // Display results
+            let resultDiv = document.getElementById("result6");
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML =
+                "<strong>Capitalized:</strong> " + capitalized + "<br><br>" +
+                "<strong>Words:</strong> " + wordCount + " | <strong>Characters:</strong> " + charCount + "<br><br>" +
+                "<strong>Kebab-case:</strong> " + kebabCase + "<br><br>" +
+                "<strong>Snake_case:</strong> " + snakeCase + "<br><br>" +
+                "<strong>Longest Word:</strong> <span class='longest'>" + longest + "</span><br><br>" +
+                "<strong>Shortest Word:</strong> <span class='shortest'>" + shortest + "</span>";
+        }
+    </script>
+</body>
+</html>
